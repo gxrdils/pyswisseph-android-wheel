@@ -31,8 +31,9 @@ jobs:
       - name: Build Android wheels (cp313 + cp314)
         run: python -m cibuildwheel --platform android --output-dir wheelhouse src
         env:
-          CIBW_BUILD: "cp313-* cp314-*"
+          CIBW_BUILD: "cp312-*"
           ANDROID_API_LEVEL: "24"
+          CIBW_ARCHS: "arm64_v8a"
           CIBW_ENVIRONMENT: 'LDFLAGS="-Wl,-z,max-page-size=16384"'
 
       - name: Verify 16 KB alignment of every .so
