@@ -29,10 +29,9 @@ jobs:
         run: pip install cibuildwheel
 
       - name: Build Android wheel (cp312 + arm64_v8a)
-        run: python -m cibuildwheel --platform android --output-dir wheelhouse src
+        run: python -m cibuildwheel --platform android --archs arm64_v8a --output-dir wheelhouse src
         env:
           CIBW_BUILD: "cp312-*"
-          CIBW_ARCHS_ANDROID: "arm64_v8a"
           ANDROID_API_LEVEL: "24"
           CIBW_ENVIRONMENT: 'LDFLAGS="-Wl,-z,max-page-size=16384"'
 
